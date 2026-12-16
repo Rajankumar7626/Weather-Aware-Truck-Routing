@@ -2,6 +2,11 @@
 
 A full-stack **React + Django** web application that helps truck drivers choose the safest route based on hourly weather forecasts, load weight, and travel time.
 
+## Live Deployment
+
+- **Frontend (Vercel):** https://weather-aware-truck-routing-wldl.vercel.app
+- **Backend API (Render):** https://weather-aware-truck-routing-y28i.onrender.com/api/health/
+
 ## Features
 
 - **3 Route Options**: Queries OSRM for up to 3 distinct driving routes (with lateral via-point fallback if fewer than 3 alternatives exist).
@@ -61,6 +66,13 @@ cd frontend
 npm run build
 ```
 
-## Deployment (Render)
+## API Endpoints
 
-This repository includes a `render.yaml` blueprint that builds the React frontend (`frontend/dist`), collects static files into Django + WhiteNoise, and serves both the API and SPA from a single Gunicorn web service.
+- `GET /api/health/` — Health check
+- `GET /api/geocode/suggest/?q=<query>` — Autocomplete place suggestions (Photon / Nominatim)
+- `POST /api/routes/analyze/` — Evaluates 3 routes, ETA-matched checkpoints, risk scores, recommendation ranking, and the 0–48h corridor heatmap
+
+## Deployment (Vercel + Render)
+
+- **Frontend (`frontend/`)** is deployed on **Vercel** with `VITE_API_BASE_URL` pointing to the Render backend.
+- **Backend (`backend/`)** is deployed on **Render** with Gunicorn + WhiteNoise (or as a single service via [render.yaml](render.yaml)).
